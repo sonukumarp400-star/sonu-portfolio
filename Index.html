@@ -1,7 +1,4 @@
-```html
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
-<head><!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
@@ -10,6 +7,14 @@
   <meta
     name="description"
     content="Portfolio of Sonu Kumar Prajapati — B.Tech ECE student at Nagaland University, Full-Stack Web & Mobile Developer, Team Gemini Google Student Ambassador, and AWS Builder."
+  />
+  <link rel="canonical" href="https://sonukumarp400-star.github.io/sonu-portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sonukumarp400-star.github.io/sonu-portfolio/" />
+  <meta property="og:title" content="Sonu Kumar Prajapati — Full-Stack Developer & ECE Engineer" />
+  <meta
+    property="og:description"
+    content="B.Tech ECE @ Nagaland University • Full-Stack Web & Mobile Developer • Team Gemini & AWS Builder."
   />
 
   <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
@@ -772,389 +777,935 @@
     }
 
     .project-desc {
-      color: var(--text-secon
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sonu Kumar Prajapati — Full-Stack Developer &amp; ECE Engineer</title>
-  <meta name="description" content="Personal portfolio of Sonu Kumar Prajapati — B.Tech ECE student at Nagaland University, Full-Stack Web & Mobile Developer, Team Gemini (Google Student Ambassador), and AWS Builder Group member." />
-
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            obsidian: '#090b12',
-            slatehud: '#111524',
-            sakura: '#f472b6',
-            cyanpulse: '#38bdf8',
-            violetglow: '#a78bfa',
-          }
-        }
-      }
-    };
-  </script>
-
-  <style>
-    /* ==========================================================================
-       THEME VARIABLES (DARK OBSIDIAN HUD & DAYLIGHT MANGA-STATIONERY LIGHT MODE)
-       ========================================================================== */
-    :root {
-      --bg-base: #f4f6fb;
-      --bg-card: #ffffff;
-      --bg-card-hover: #f8fafc;
-      --bg-nav: rgba(244, 246, 251, 0.84);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --border-subtle: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(15, 23, 42, 0.18);
-      --accent-cyan: #0284c7;
-      --accent-sakura: #db2777;
-      --accent-violet: #7c3aed;
-      --halftone-dot: rgba(15, 23, 42, 0.055);
-      --speedline-color: rgba(2, 132, 199, 0.045);
-      --hud-bracket: rgba(2, 132, 199, 0.45);
-      --card-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
     }
 
-    html.dark {
-      --bg-base: #090b12;
-      --bg-card: #111524;
-      --bg-card-hover: #151a2e;
-      --bg-nav: rgba(9, 11, 18, 0.82);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(56, 189, 248, 0.28);
-      --accent-cyan: #38bdf8;
-      --accent-sakura: #f472b6;
-      --accent-violet: #a78bfa;
-      --halftone-dot: rgba(148, 163, 184, 0.075);
-      --speedline-color: rgba(56, 189, 248, 0.045);
-      --hud-bracket: rgba(56, 189, 248, 0.55);
-      --card-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
-    }
-
-    /* ==========================================================================
-       BASE & SCROLL SAFETY
-       ========================================================================== */
-    html, body {
-      overflow-x: hidden;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      transition: background-color 0.28s ease, color 0.28s ease;
-    }
-
-    section[id] {
-      scroll-margin-top: 5.5rem;
-    }
-
-    /* ==========================================================================
-       ANIME HUD ACCENTS (HALFTONE, SPEED-LINES, CHAMFERED CORNERS, BRACKETS)
-       ========================================================================== */
-    .bg-anime-canvas {
-      background-image:
-        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.12), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(244, 114, 182, 0.11), transparent 34%),
-        radial-gradient(circle at 52% 82%, rgba(167, 139, 250, 0.10), transparent 40%),
-        radial-gradient(var(--halftone-dot) 1.15px, transparent 1.15px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
-    }
-
-    .speed-lines-overlay {
-      background-image: repeating-linear-gradient(
-        -28deg,
-        transparent,
-        transparent 38px,
-        var(--speedline-color) 38px,
-        var(--speedline-color) 40px
-      );
-    }
-
-    /* Chamfered HUD Card */
-    .hud-card {
-      position: relative;
-      background-color: var(--bg-card);
+    .project-highlight {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-sakura);
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--bg-secondary);
       border: 1px solid var(--border-subtle);
-      box-shadow: var(--card-shadow);
-      border-radius: 1rem;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease,
-                  box-shadow 0.25s ease,
-                  background-color 0.25s ease;
     }
 
-    .hud-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
-      background-color: var(--bg-card-hover);
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    /* Subtle Hairline Corner Brackets */
-    .hud-brackets {
+    .tech-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      gap: 12px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      transition: color var(--transition), transform var(--transition);
+    }
+
+    .project-link:hover {
+      color: var(--accent-sakura);
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       8. SKILLS & CORE ENGINEERING
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .skill-card {
+      padding: 24px;
+    }
+
+    .skill-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    .skill-card:nth-child(2) .skill-icon {
+      background: rgba(167, 139, 250, 0.14);
+      border-color: rgba(167, 139, 250, 0.3);
+      color: var(--accent-violet);
+    }
+
+    .skill-card:nth-child(3) .skill-icon {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.3);
+      color: var(--accent-sakura);
+    }
+
+    .skill-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .skill-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-badge {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .skill-badge:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       9. EXPERIENCE & LEADERSHIP TIMELINE
+       ========================================================================== */
+    .timeline {
       position: relative;
+      display: grid;
+      gap: 20px;
+      padding-left: 28px;
     }
-    .hud-brackets::before,
-    .hud-brackets::after {
+
+    .timeline::before {
       content: "";
       position: absolute;
-      width: 14px;
-      height: 14px;
-      pointer-events: none;
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-    .hud-brackets::before {
-      top: 8px;
       left: 8px;
-      border-top: 2px solid var(--hud-bracket);
-      border-left: 2px solid var(--hud-bracket);
-      border-top-left-radius: 4px;
-    }
-    .hud-brackets::after {
+      top: 8px;
       bottom: 8px;
-      right: 8px;
-      border-bottom: 2px solid var(--hud-bracket);
-      border-right: 2px solid var(--hud-bracket);
-      border-bottom-right-radius: 4px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-blue), var(--accent-violet), var(--accent-sakura));
+      opacity: 0.55;
     }
 
-    /* Subtle Scanline Sheen for Hero HUD Card */
-    .hud-scanlines {
-      background-image: repeating-linear-gradient(
-        0deg,
-        rgba(56, 189, 248, 0.03) 0px,
-        rgba(56, 189, 248, 0.03) 1px,
-        transparent 1px,
-        transparent 4px
-      );
+    .timeline-item {
+      position: relative;
+      padding: 22px 24px;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -26px;
+      top: 26px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 3px solid var(--accent-blue);
+      box-shadow: 0 0 12px var(--glow-blue);
+    }
+
+    .timeline-item:nth-child(even) .timeline-node {
+      border-color: var(--accent-sakura);
+      box-shadow: 0 0 12px var(--glow-sakura);
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-role {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .timeline-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-violet);
+    }
+
+    .timeline-org {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .timeline-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
     }
 
     /* ==========================================================================
-       MICRO-ANIMATIONS (EQUALIZER WAVEFORM & SCROLL REVEAL)
+       10. CONNECT SECTION & FOOTER
        ========================================================================== */
-    @keyframes eqPulse {
-      0%, 100% { transform: scaleY(0.28); }
-      50% { transform: scaleY(1); }
-    }
-    .eq-bar {
-      transform-origin: bottom;
-      animation: eqPulse 1.3s ease-in-out infinite;
+    .connect-card {
+      padding: 38px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background:
+        linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(167, 139, 250, 0.08), rgba(251, 113, 133, 0.06)),
+        var(--bg-card);
     }
 
+    .connect-copy {
+      max-width: 580px;
+    }
+
+    .connect-copy h2 {
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .connect-copy p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .connect-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .copy-feedback {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-emerald);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0 36px;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-accent {
+      color: var(--accent-sakura);
+    }
+
+    /* ==========================================================================
+       11. SCROLL REVEAL ANIMATION
+       ========================================================================== */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
+
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Accessible Keyboard Focus */
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent-cyan);
-      outline-offset: 2px;
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS (MOBILE-FIRST SAFETY)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 64px 0;
+      }
+
+      .hero {
+        padding: 44px 0 64px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .status-badge {
+        font-size: 0.71rem;
+        line-height: 1.4;
+        border-radius: 12px;
+      }
+
+      .connect-card {
+        padding: 26px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .telemetry-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-cta .btn,
+      .connect-actions .btn {
+        width: 100%;
+      }
+
+      .timeline {
+        padding-left: 22px;
+      }
+
+      .timeline-node {
+        left: -20px;
+      }
     }
   </style>
 </head>
-<body class="font-sans antialiased bg-anime-canvas selection:bg-sky-400/30 selection:text-sky-200">
-
-  <!-- Subtle Speed-Line Ambient Layer -->
-  <div class="fixed inset-0 speed-lines-overlay pointer-events-none z-0" aria-hidden="true"></div>
+<body>
+  <!-- Background Visual Layers -->
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+  <div class="bg-speedlines" aria-hidden="true"></div>
 
   <!-- ========================================================================
-       STICKY GLASSMORPHIC NAVIGATION BAR
+       STICKY NAVIGATION
        ======================================================================== -->
-  <header class="sticky top-0 z-50 border-b backdrop-blur-md transition-colors"
-          style="background-color: var(--bg-nav); border-color: var(--border-subtle);">
-    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Main Navigation">
-      <!-- Brand Mark -->
-      <a href="#top" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold tracking-tighter border border-sky-400/40 bg-sky-400/10 text-sky-500 dark:text-sky-400 group-hover:border-pink-400/60 group-hover:text-pink-500 dark:group-hover:text-pink-400 transition-colors">
-          SK
-        </span>
-        <span class="font-mono font-bold text-sm sm:text-base tracking-wider" style="color: var(--text-primary);">
-          SONU<span class="text-sky-500 dark:text-sky-400">.</span>KP
-        </span>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Sonu Kumar Prajapati Home">
+        <span class="brand-mark">SP</span>
+        <span>Sonu Prajapati <span class="brand-sub">// ECE</span></span>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <div class="hidden md:flex items-center gap-1">
-        <a href="#projects" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:text-sky-500 dark:hover:text-sky-400" style="color: var(--text-secondary);">Projects</a>
-        <a href="#skills" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:text-sky-500 dark:hover:text-sky-400" style="color: var(--text-secondary);">Skills</a>
-        <a href="#experience" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:text-sky-500 dark:hover:text-sky-400" style="color: var(--text-secondary);">Experience</a>
-        <a href="#connect" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:text-sky-500 dark:hover:text-sky-400" style="color: var(--text-secondary);">Connect</a>
-      </div>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#connect">Connect</a></li>
+        </ul>
+      </nav>
 
-      <!-- Right Actions: Theme Toggle & Mobile Menu Button -->
-      <div class="flex items-center gap-2">
-        <button id="themeToggle"
-                type="button"
-                aria-label="Toggle dark and light theme"
-                class="p-2.5 rounded-xl border transition-all hover:scale-105 active:scale-95"
-                style="border-color: var(--border-subtle); background-color: var(--bg-card); color: var(--text-primary);">
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg id="iconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <!-- Moon Icon (shown in light mode) -->
-          <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+      <div class="nav-actions">
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle Light and Dark Theme"
+          title="Switch Theme"
+        >
+          <!-- Icon dynamically rendered by JS -->
         </button>
 
-        <!-- Mobile Hamburger Button -->
-        <button id="mobileMenuBtn"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="mobileDrawer"
-                class="md:hidden p-2.5 rounded-xl border transition-colors"
-                style="border-color: var(--border-subtle); background-color: var(--bg-card); color: var(--text-primary);">
-          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        <button
+          id="menuToggle"
+          class="icon-btn menu-toggle"
+          type="button"
+          aria-label="Toggle Mobile Menu"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
       </div>
-    </nav>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileDrawer"
-         class="md:hidden hidden border-t px-4 py-4 space-y-1.5 backdrop-blur-lg"
-         style="background-color: var(--bg-nav); border-color: var(--border-subtle);">
-      <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-sm transition-colors hover:bg-sky-500/10" style="color: var(--text-primary);">01 // Projects</a>
-      <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-sm transition-colors hover:bg-sky-500/10" style="color: var(--text-primary);">02 // Skills</a>
-      <a href="#experience" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-sm transition-colors hover:bg-sky-500/10" style="color: var(--text-primary);">03 // Experience</a>
-      <a href="#connect" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-sm transition-colors hover:bg-sky-500/10" style="color: var(--text-primary);">04 // Connect</a>
     </div>
   </header>
 
-  <!-- ========================================================================
-       MAIN CONTENT
-       ======================================================================== -->
-  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
+    <ul>
+      <li><a href="#projects" class="mobile-link">01. Projects</a></li>
+      <li><a href="#skills" class="mobile-link">02. Skills</a></li>
+      <li><a href="#experience" class="mobile-link">03. Experience</a></li>
+      <li><a href="#connect" class="mobile-link">04. Connect</a></li>
+    </ul>
+  </div>
 
+  <main id="top">
     <!-- ======================================================================
-         1. HERO SECTION
+         HERO SECTION
          ====================================================================== -->
-    <section class="pt-12 pb-16 sm:pt-20 sm:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-        <!-- Left Column: Intro & CTAs -->
-        <div class="lg:col-span-7 space-y-6 reveal visible">
-          <!-- Top HUD Status Badge -->
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border text-xs font-mono tracking-tight"
-               style="border-color: var(--border-strong); background-color: var(--bg-card); color: var(--text-secondary);">
-            <span class="relative flex h-2.5 w-2.5 shrink-0">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
-            </span>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
             <span>B.Tech ECE @ Nagaland University • Team Gemini &amp; AWS Builder</span>
           </div>
 
-          <!-- Bold Headline -->
-          <div class="space-y-3">
-            <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.12]" style="color: var(--text-primary);">
-              Hi, I'm <span class="bg-gradient-to-r from-sky-500 via-violet-500 to-pink-500 dark:from-sky-400 dark:via-violet-400 dark:to-pink-400 bg-clip-text text-transparent">Sonu Kumar Prajapati</span>
-            </h1>
-            <p class="text-lg sm:text-xl font-semibold" style="color: var(--text-secondary);">
-              Full-Stack Web &amp; Mobile Developer &amp; ECE Engineer
-            </p>
-          </div>
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Sonu Kumar Prajapati</span>.<br />
+            Building practical, accessible software &amp; systems.
+          </h1>
 
-          <p class="text-base sm:text-lg leading-relaxed max-w-2xl" style="color: var(--text-muted);">
-            Building practical, accessible software that bridges hardware-level systems thinking with modern web and mobile craft—from voice-first platforms for daily-wage workers to virtual engineering laboratories.
+          <p class="hero-desc">
+            Full-Stack Web &amp; Mobile Developer and Electronics &amp; Communication Engineering student crafting
+            voice-first platforms, hyperlocal commerce engines, and interactive virtual hardware laboratories.
           </p>
 
-          <!-- Primary & Secondary CTAs -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#projects"
-               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-sky-500 to-violet-600 hover:from-sky-400 hover:to-violet-500 shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0">
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
               <span>Explore Projects</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
 
-            <a id="heroGithubBtn"
-               href="https://github.com/sonukumarp400-star"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm border transition-all hover:-translate-y-0.5 hover:border-sky-400/60"
-               style="border-color: var(--border-strong); background-color: var(--bg-card); color: var(--text-primary);">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            <a
+              href="https://github.com/sonukumarp400-star"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39 0.6 0.11 0.82-0.26 0.82-0.58 0-0.29-0.01-1.05-0.02-2.06-3.34 0.73-4.04-1.61-4.04-1.61-0.55-1.39-1.33-1.76-1.33-1.76-1.09-0.75 0.08-0.73 0.08-0.73 1.2 0.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 0.11-0.78 0.42-1.31 0.76-1.61-2.67-0.3-5.47-1.33-5.47-5.93 0-1.31 0.47-2.38 1.24-3.22-0.12-0.3-0.54-1.52 0.12-3.18 0 0 1.01-0.32 3.3 1.23 0.96-0.27 1.98-0.4 3-0.4 1.02 0 2.04 0.14 3 0.4 2.29-1.55 3.3-1.23 3.3-1.23 0.66 1.66 0.24 2.88 0.12 3.18 0.77 0.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92 0.43 0.37 0.81 1.1 0.81 2.22 0 1.61-0.01 2.9-0.01 3.29 0 0.32 0.22 0.7 0.82 0.58C20.57 22.3 24 17.8 24 12.5 24 5.87 18.63 0.5 12 0.5z" />
               </svg>
               <span>Connect on GitHub</span>
             </a>
           </div>
+
+          <div class="hero-quick-tags">
+            <span class="micro-tag">React &amp; TypeScript</span>
+            <span class="micro-tag">Flutter &amp; Voice AI</span>
+            <span class="micro-tag">Node.js &amp; Cloud</span>
+            <span class="micro-tag">ECE Hardware</span>
+          </div>
         </div>
 
-        <!-- Right Column: Stylized Anime-HUD Developer Status Card -->
-        <div class="lg:col-span-5 reveal visible">
-          <div class="hud-card hud-brackets hud-scanlines p-5 sm:p-6 overflow-hidden">
-            <!-- Top Telemetry Bar -->
-            <div class="flex items-center justify-between pb-4 mb-4 border-b" style="border-color: var(--border-subtle);">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-pink-500"></span>
-                <span class="font-mono text-[11px] font-semibold tracking-widest uppercase text-sky-500 dark:text-sky-400">
-                  SYS.HUD // UNIT-01
-                </span>
+        <!-- Anime-HUD Developer Telemetry Card -->
+        <aside class="hud-card telemetry-card" aria-label="Developer Status Card">
+          <div class="telemetry-header">
+            <span class="hud-id">UNIT // SKP-ECE-2026</span>
+            <span class="hud-mode">
+              <span class="status-dot" aria-hidden="true"></span>
+              ONLINE
+            </span>
+          </div>
+
+          <div class="avatar-banner">
+            <div class="avatar-emblem" aria-hidden="true">SKP</div>
+            <div class="avatar-meta">
+              <h2>Sonu Kumar Prajapati</h2>
+              <p>Full-Stack Dev • B.Tech ECE</p>
+            </div>
+          </div>
+
+          <div class="telemetry-stats">
+            <div class="stat-box">
+              <div class="stat-label">Institution</div>
+              <div class="stat-value">Nagaland University</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Communities</div>
+              <div class="stat-value">Team Gemini &amp; AWS</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Primary Stack</div>
+              <div class="stat-value">React • Flutter • Node</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Core Domain</div>
+              <div class="stat-value">Web, Voice &amp; ECE Sim</div>
+            </div>
+          </div>
+
+          <div class="focus-block">
+            <div class="focus-title">Active Mission Directives</div>
+            <ul class="focus-list">
+              <li>Voice-first vernacular UX for informal workers (KaamSaathi)</li>
+              <li>Interactive 3D/2D electronics lab simulations (LabTwin Studio)</li>
+              <li>Full-stack scalable backends &amp; campus tech leadership</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FEATURED PROJECTS SECTION
+         ====================================================================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">01 / Featured Work</div>
+          <h2 class="section-title">Selected Projects</h2>
+          <p class="section-subtitle">
+            End-to-end engineering spanning multilingual mobile platforms, hyperlocal full-stack commerce, and
+            interactive virtual laboratory tools.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Project Categories">
+          <button class="filter-btn active" data-filter="All" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="Full-Stack" role="tab" aria-selected="false">Full-Stack</button>
+          <button class="filter-btn" data-filter="Mobile & Voice" role="tab" aria-selected="false">Mobile &amp; Voice</button>
+          <button class="filter-btn" data-filter="EdTech / Sim" role="tab" aria-selected="false">EdTech / Sim</button>
+        </div>
+
+        <!-- Dynamically Populated Project Grid -->
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SKILLS & CORE ENGINEERING SECTION
+         ====================================================================== -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">02 / Technical Arsenal</div>
+          <h2 class="section-title">Skills &amp; Core Engineering</h2>
+          <p class="section-subtitle">
+            Bridging modern web and mobile software architecture with core electronics, electrical machines, and CNC fundamentals.
+          </p>
+        </div>
+
+        <div id="skillsGrid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EXPERIENCE & LEADERSHIP SECTION
+         ====================================================================== -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">03 / Journey &amp; Impact</div>
+          <h2 class="section-title">Experience &amp; Leadership</h2>
+          <p class="section-subtitle">
+            Hands-on analytics experience paired with technical community building across national developer and student networks.
+          </p>
+        </div>
+
+        <div id="experienceTimeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONNECT SECTION
+         ====================================================================== -->
+    <section id="connect">
+      <div class="container">
+        <div class="hud-card connect-card reveal">
+          <div class="connect-copy">
+            <div class="section-tag">04 / Open Channel</div>
+            <h2>Let's Build Something Meaningful</h2>
+            <p>
+              Open to software engineering internships, hackathon collaborations, open-source projects, and
+              accessible tech initiatives. Explore my repositories or share my portfolio link.
+            </p>
+            <div id="copyFeedback" class="copy-feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="connect-actions">
+            <a
+              id="githubDirectBtn"
+              href="https://github.com/sonukumarp400-star"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39 0.6 0.11 0.82-0.26 0.82-0.58 0-0.29-0.01-1.05-0.02-2.06-3.34 0.73-4.04-1.61-4.04-1.61-0.55-1.39-1.33-1.76-1.33-1.76-1.09-0.75 0.08-0.73 0.08-0.73 1.2 0.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 0.11-0.78 0.42-1.31 0.76-1.61-2.67-0.3-5.47-1.33-5.47-5.93 0-1.31 0.47-2.38 1.24-3.22-0.12-0.3-0.54-1.52 0.12-3.18 0 0 1.01-0.32 3.3 1.23 0.96-0.27 1.98-0.4 3-0.4 1.02 0 2.04 0.14 3 0.4 2.29-1.55 3.3-1.23 3.3-1.23 0.66 1.66 0.24 2.88 0.12 3.18 0.77 0.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92 0.43 0.37 0.81 1.1 0.81 2.22 0 1.61-0.01 2.9-0.01 3.29 0 0.32 0.22 0.7 0.82 0.58C20.57 22.3 24 17.8 24 12.5 24 5.87 18.63 0.5 12 0.5z" />
+              </svg>
+              <span>Visit GitHub Profile</span>
+            </a>
+
+            <button id="copyUrlBtn" type="button" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy Portfolio URL</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal 2026 Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Sonu Kumar Prajapati. All rights reserved.</span>
+      <span>Crafted with <span class="footer-accent">precision</span> // Nagaland University</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PORTFOLIO DATA & INTERACTIVE SCRIPTS
+       Edit the PORTFOLIO_DATA object below to update projects, links, or roles.
+       ======================================================================== -->
+  <script>
+    const PORTFOLIO_DATA = {
+      githubProfile: "https://github.com/sonukumarp400-star",
+      portfolioUrl: "https://sonukumarp400-star.github.io/sonu-portfolio/",
+
+      projects: [
+        {
+          id: "01",
+          title: "KaamSaathi",
+          category: "Mobile & Voice",
+          description:
+            "Voice-first, multilingual digital employment platform built for informal and daily-wage workers, featuring Voice Resume Digital Skill Cards and missed-call IVR support.",
+          highlight: "Inclusive UX: Voice-driven onboarding + feature-phone IVR fallback",
+          stack: ["Flutter", "Supabase", "Bhashini / AI4Bharat"],
+          repoUrl: "https://github.com/sonukumarp400-star"
+        },
+        {
+          id: "02",
+          title: "M-Mart",
+          category: "Full-Stack",
+          description:
+            "Full-stack hyperlocal grocery delivery and on-demand cyber services platform with a responsive customer storefront, Admin Dashboard, and OCR handwritten list support.",
+          highlight: "End-to-End: Storefront, Admin Console & OCR shopping workflow",
+          stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB"],
+          repoUrl: "https://github.com/sonukumarp400-star"
+        },
+        {
+          id: "03",
+          title: "LabTwin Studio",
+          category: "EdTech / Sim",
+          description:
+            "Virtual college laboratory simulation platform delivering interactive 3D hardware views, a 2D schematic wiring canvas with fault checks, and Physics/Electronics simulations.",
+          highlight: "Virtual Lab: Breadboards, Zener diodes, CROs & fault diagnostics",
+          stack: ["React", "TypeScript", "Tailwind CSS"],
+          repoUrl: "https://github.com/sonukumarp400-star"
+        },
+        {
+          id: "04",
+          title: "Swapon",
+          category: "Full-Stack",
+          description:
+            "Modern web platform concept designed for seamlessly buying, selling, and exchanging unused digital coupons and gift cards with clear trust workflows.",
+          highlight: "Product Concept: Peer-to-peer coupon & gift card exchange",
+          stack: ["React", "TypeScript", "UI/UX Concept"],
+          repoUrl: "https://github.com/sonukumarp400-star"
+        }
+      ],
+
+      skills: [
+        {
+          title: "Frontend & Mobile",
+          code: "SYS // UI-LAYER",
+          icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
+          items: ["React", "TypeScript", "Vite", "Tailwind CSS", "Flutter"]
+        },
+        {
+          title: "Backend & Cloud",
+          code: "SYS // DATA-API",
+          icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>`,
+          items: ["Node.js", "Express", "MongoDB", "Firebase", "Supabase"]
+        },
+        {
+          title: "ECE & Core Hardware",
+          code: "SYS // HW-CORE",
+          icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>`,
+          items: ["Semiconductors", "Zener Diodes", "DC Machines", "Transformers", "Fanuc CNC G/M-Code"]
+        }
+      ],
+
+      experience: [
+        {
+          role: "Data Analyst Intern",
+          organization: "Bluestock Fintech",
+          tag: "Internship",
+          description:
+            "Working remotely on structured financial datasets, analytical reporting, and data-driven insights for fintech workflows."
+        },
+        {
+          role: "Google Student Ambassador (Team Gemini)",
+          organization: "North-East Ambassador Community",
+          tag: "Leadership",
+          description:
+            "Driving campus engagement around Gemini AI tools, developer workflows, and student learning initiatives across Nagaland University."
+        },
+        {
+          role: "College Ambassador",
+          organization: "Techfest, IIT Bombay",
+          tag: "Campus Outreach",
+          description:
+            "Representing Asia's largest science and technology festival on campus, coordinating outreach campaigns and technical workshop participation."
+        },
+        {
+          role: "Internshala Student Partner",
+          organization: "Nagaland University",
+          tag: "Student Advocacy",
+          description:
+            "Mentoring peers on internship readiness, technical skill-building resources, and career development opportunities."
+        },
+        {
+          role: "Active Member",
+          organization: "AWS Builder Group",
+          tag: "Cloud Community",
+          description:
+            "Participating in AWS cloud builder initiatives, exploring serverless architectures, and collaborating with student cloud developers."
+        }
+      ]
+    };
+
+    /* ========================================================================
+       RENDER FUNCTIONS
+       ======================================================================== */
+    const projectsGrid = document.getElementById("projectsGrid");
+    const skillsGrid = document.getElementById("skillsGrid");
+    const experienceTimeline = document.getElementById("experienceTimeline");
+
+    function renderProjects(category = "All") {
+      const filtered =
+        category === "All"
+          ? PORTFOLIO_DATA.projects
+          : PORTFOLIO_DATA.projects.filter((project) => project.category === category);
+
+      projectsGrid.innerHTML = filtered
+        .map(
+          (project) => `
+          <article class="hud-card project-card">
+            <div>
+              <div class="project-top">
+                <span class="project-category">${project.category}</span>
+                <span class="project-index">PRJ // ${project.id}</span>
               </div>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-medium">
-                ONLINE
-              </span>
+              <h3 class="project-title">${project.title}</h3>
+              <p class="project-desc">${project.description}</p>
+              <div class="project-highlight">${project.highlight}</div>
             </div>
 
-            <!-- Custom Geometric / Anime-Inspired SVG Developer Crest -->
-            <div class="flex items-center gap-4 mb-5">
-              <div class="relative w-16 h-16 shrink-0 rounded-2xl border border-sky-400/40 bg-gradient-to-br from-sky-500/15 via-violet-500/15 to-pink-500/15 flex items-center justify-center">
-                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <!-- Outer Hex Crest -->
-                  <path d="M32 5L55 18.5V45.5L32 59L9 45.5V18.5L32 5Z" stroke="url(#crestGrad)" stroke-width="2.2" fill="rgba(56,189,248,0.06)"/>
-                  <!-- Stylized Circuit / Mecha Visor -->
-                  <path d="M20 28L32 22L44 28L40 35H24L20 28Z" fill="url(#crestGrad)" fill-opacity="0.25" stroke="url(#crestGrad)" stroke-width="1.8"/>
-                  <circle cx="27" cy="29" r="2" fill="#38bdf8"/>
-                  <circle cx="37" cy="29" r="2" fill="#f472b6"/>
-                  <!-- Code Chevrons -->
-                  <path d="M24 42L20 46L24 50" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M40 42L44 46L40 50" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M34 41L30 51" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-                  <defs>
-                    <linearGradient id="crestGrad" x1="9" y1="5" x2="55" y2="59" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#38bdf8"/>
-                      <stop offset="0.5" stop-color="#a78bfa"/>
-                      <stop offset="1" stop-color="#f472b6"/>
-                    </linearGradient>
-                  </defs>
-                </svg>
+            <div>
+              <div class="tech-stack" style="margin-bottom: 16px;">
+                ${project.stack.map((tech) => `<span class="tech-pill">${tech}</span>`).join("")}
               </div>
+              <div class="project-footer">
+                <a
+                  href="${project.repoUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  <span>View on GitHub</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderSkills() {
+      skillsGrid.innerHTML = PORTFOLIO_DATA.skills
+        .map(
+          (group) => `
+          <article class="hud-card skill-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">${group.icon}</div>
               <div>
-                <p class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">OPERATOR PROFILE</p>
-                <p class="font-bold text-base sm:text-lg leading-tight" style="color: var(--text-primary);">Sonu Kumar Prajapati</p>
-                <p class="font-mono text-xs text-pink-500 dark:text-pink-400 mt-0.5">Nagaland University • ECE</p>
+                <h3 class="skill-title">${group.title}</h3>
+                <div class="skill-code">${group.code}</div>
               </div>
             </div>
+            <div class="skill-list">
+              ${group.items.map((item) => `<span class="skill-badge">${item}</span>`).join("")}
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
 
-            <!-- Telemetry Readout Fields -->
-            <div class="space-y-2.5 font-mono
+    function renderExperience() {
+      experienceTimeline.innerHTML = PORTFOLIO_DATA.experience
+        .map(
+          (item) => `
+          <article class="hud-card timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-top">
+              <h3 class="timeline-role">${item.role}</h3>
+              <span class="timeline-tag">${item.tag}</span>
+            </div>
+            <div class="timeline-org">${item.organization}</div>
+            <p class="timeline-desc">${item.description}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    /* ========================================================================
+       INTERACTIVE CONTROLS (FILTERS, THEME TOGGLE, MOBILE MENU, COPY URL)
+       ======================================================================== */
+    // Project Category Filters
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Dark / Light Theme Toggle with localStorage Persistence
+    const themeToggle = document.getElementById("themeToggle");
+    const sunIcon = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const moonIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.innerHTML = theme === "dark" ? sunIcon : moonIcon;
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
+      );
+      localStorage.setItem("skp-portfolio-theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("skp-portfolio-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Mobile Menu Drawer
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Copy Portfolio URL Button
+    const copyUrlBtn = document.getElementById("copyUrlBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+
+    copyUrlBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(PORTFOLIO_DATA.portfolioUrl);
+        copyFeedback.textContent = "Copied: " + PORTFOLIO_DATA.portfolioUrl;
+      } catch {
+        copyFeedback.textContent = PORTFOLIO_DATA.portfolioUrl;
+      }
+      setTimeout(() => {
+        copyFeedback.textContent = "";
+      }, 2800);
+    });
+
+    // Initialize Sections & Scroll Reveal Observer
+    renderProjects("All");
+    renderSkills();
+    renderExperience();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
