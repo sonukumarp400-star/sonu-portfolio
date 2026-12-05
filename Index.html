@@ -1,1 +1,1160 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head><!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonu Kumar Prajapati — Full-Stack Developer & ECE Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Sonu Kumar Prajapati — B.Tech ECE student at Nagaland University, Full-Stack Web & Mobile Developer, Team Gemini Google Student Ambassador, and AWS Builder."
+  />
 
+  <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. THEME VARIABLES (DARK OBSIDIAN ANIME-HUD & CRISP DAYLIGHT MODE)
+       ========================================================================== */
+    :root {
+      --bg-primary: #090b12;
+      --bg-secondary: #101422;
+      --bg-card: rgba(18, 23, 38, 0.84);
+      --bg-card-solid: #121726;
+      --bg-nav: rgba(9, 11, 18, 0.82);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+
+      /* Anime-HUD Accent Palette: Electric Blue, Violet & Soft Sakura */
+      --accent-blue: #38bdf8;
+      --accent-violet: #a78bfa;
+      --accent-sakura: #fb7185;
+      --accent-emerald: #34d399;
+
+      --glow-blue: rgba(56, 189, 248, 0.22);
+      --glow-violet: rgba(167, 139, 250, 0.2);
+      --glow-sakura: rgba(251, 113, 133, 0.18);
+
+      --dot-color: rgba(148, 163, 184, 0.13);
+      --speedline-color: rgba(56, 189, 248, 0.06);
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.38);
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --nav-height: 70px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #eef2f8;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-card-solid: #ffffff;
+      --bg-nav: rgba(248, 250, 252, 0.86);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.45);
+
+      --accent-blue: #0284c7;
+      --accent-violet: #7c3aed;
+      --accent-sakura: #e11d48;
+      --accent-emerald: #059669;
+
+      --glow-blue: rgba(2, 132, 199, 0.14);
+      --glow-violet: rgba(124, 58, 237, 0.12);
+      --glow-sakura: rgba(225, 29, 72, 0.12);
+
+      --dot-color: rgba(15, 23, 42, 0.08);
+      --speedline-color: rgba(2, 132, 199, 0.05);
+      --shadow-card: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 20px);
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Halftone Dot Matrix + Ambient Glow Background */
+    .bg-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        radial-gradient(var(--dot-color) 1.25px, transparent 1.25px),
+        radial-gradient(circle at 12% 14%, var(--glow-blue), transparent 36%),
+        radial-gradient(circle at 88% 18%, var(--glow-violet), transparent 34%),
+        radial-gradient(circle at 75% 84%, var(--glow-sakura), transparent 32%);
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+    }
+
+    /* Subtle Anime Diagonal Speed-Line Accent */
+    .bg-speedlines {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        -28deg,
+        transparent,
+        transparent 44px,
+        var(--speedline-color) 44px,
+        var(--speedline-color) 45px
+      );
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 65%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 65%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 84px 0;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       3. HUD FRAMING UTILITIES
+       ========================================================================== */
+    .hud-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    /* Crisp Hairline HUD Corner Brackets */
+    .hud-card::before,
+    .hud-card::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      transition: border-color var(--transition), width var(--transition), height var(--transition);
+    }
+
+    .hud-card::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--accent-blue);
+      border-left: 2px solid var(--accent-blue);
+      border-top-left-radius: 4px;
+    }
+
+    .hud-card::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--accent-sakura);
+      border-right: 2px solid var(--accent-sakura);
+      border-bottom-right-radius: 4px;
+    }
+
+    .hud-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .hud-card:hover::before,
+    .hud-card:hover::after {
+      width: 18px;
+      height: 18px;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+    }
+
+    .section-tag::before {
+      content: "//";
+      color: var(--accent-sakura);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      max-width: 640px;
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       4. STICKY NAVIGATION BAR & MOBILE MENU
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
+      clip-path: polygon(16% 0%, 100% 0%, 100% 84%, 84% 100%, 0% 100%, 0% 16%);
+      box-shadow: 0 0 18px var(--glow-blue);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-sakura);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: relative;
+      padding: 4px 0;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-sakura));
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      transition: border-color var(--transition), transform var(--transition), color var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: var(--bg-card-solid);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 20px 24px;
+      z-index: 99;
+      box-shadow: var(--shadow-card);
+    }
+
+    .mobile-menu.open {
+      display: block;
+      animation: slideDown 0.22s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+    }
+
+    .mobile-menu a:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* ==========================================================================
+       5. BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
+      color: #ffffff;
+      box-shadow: 0 8px 24px var(--glow-blue);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px var(--glow-violet);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-sakura);
+      color: var(--accent-sakura);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION & ANIME-HUD TELEMETRY CARD
+       ========================================================================== */
+    .hero {
+      padding: 68px 0 84px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.92fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+      max-width: 100%;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 5vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent-blue) 0%, var(--accent-violet) 52%, var(--accent-sakura) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.06rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .micro-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* HUD Telemetry Card */
+    .telemetry-card {
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .telemetry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .hud-id {
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .hud-mode {
+      color: var(--accent-sakura);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .avatar-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(167, 139, 250, 0.12), rgba(251, 113, 133, 0.08));
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .avatar-emblem {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(145deg, var(--accent-blue), var(--accent-violet), var(--accent-sakura));
+      clip-path: polygon(18% 0%, 100% 0%, 100% 82%, 82% 100%, 0% 100%, 0% 18%);
+      box-shadow: 0 6px 20px var(--glow-violet);
+    }
+
+    .avatar-meta h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .avatar-meta p {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .telemetry-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .focus-block {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent-blue);
+    }
+
+    .focus-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .focus-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .focus-list li::before {
+      content: "▸ ";
+      color: var(--accent-sakura);
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       7. FEATURED PROJECTS & FILTER TABS
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 18px var(--glow-blue);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .project-category {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .project-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      color: var(--text-secon
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonu Kumar Prajapati — Full-Stack Developer &amp; ECE Engineer</title>
+  <meta name="description" content="Personal portfolio of Sonu Kumar Prajapati — B.Tech ECE student at Nagaland University, Full-Stack Web & Mobile Developer, Team Gemini (Google Student Ambassador), and AWS Builder Group member." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090b12',
+            slatehud: '#111524',
+            sakura: '#f472b6',
+            cyanpulse: '#38bdf8',
+            violetglow: '#a78bfa',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       THEME VARIABLES (DARK OBSIDIAN HUD & DAYLIGHT MANGA-STATIONERY LIGHT MODE)
+       ========================================================================== */
+    :root {
+      --bg-base: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-nav: rgba(244, 246, 251, 0.84);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --accent-cyan: #0284c7;
+      --accent-sakura: #db2777;
+      --accent-violet: #7c3aed;
+      --halftone-dot: rgba(15, 23, 42, 0.055);
+      --speedline-color: rgba(2, 132, 199, 0.045);
+      --hud-bracket: rgba(2, 132, 199, 0.45);
+      --card-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark {
+      --bg-base: #090b12;
+      --bg-card: #111524;
+      --bg-card-hover: #151a2e;
+      --bg-nav: rgba(9, 11, 18, 0.82);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.28);
+      --accent-cyan: #38bdf8;
+      --accent-sakura: #f472b6;
+      --accent-violet: #a78bfa;
+      --halftone-dot: rgba(148, 163, 184, 0.075);
+      --speedline-color: rgba(56, 189, 248, 0.045);
+      --hud-bracket: rgba(56, 189, 248, 0.55);
+      --card-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       BASE & SCROLL SAFETY
+       ========================================================================== */
+    html, body {
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    section[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    /* ==========================================================================
+       ANIME HUD ACCENTS (HALFTONE, SPEED-LINES, CHAMFERED CORNERS, BRACKETS)
+       ========================================================================== */
+    .bg-anime-canvas {
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(244, 114, 182, 0.11), transparent 34%),
+        radial-gradient(circle at 52% 82%, rgba(167, 139, 250, 0.10), transparent 40%),
+        radial-gradient(var(--halftone-dot) 1.15px, transparent 1.15px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    .speed-lines-overlay {
+      background-image: repeating-linear-gradient(
+        -28deg,
+        transparent,
+        transparent 38px,
+        var(--speedline-color) 38px,
+        var(--speedline-color) 40px
+      );
+    }
+
+    /* Chamfered HUD Card */
+    .hud-card {
+      position: relative;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      border-radius: 1rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease;
+    }
+
+    .hud-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background-color: var(--bg-card-hover);
+    }
+
+    /* Subtle Hairline Corner Brackets */
+    .hud-brackets {
+      position: relative;
+    }
+    .hud-brackets::before,
+    .hud-brackets::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .hud-brackets::before {
+      top: 8px;
+      left: 8px;
+      border-top: 2px solid var(--hud-bracket);
+      border-left: 2px solid var(--hud-bracket);
+      border-top-left-radius: 4px;
+    }
+    .hud-brackets::after {
+      bottom: 8px;
+      right: 8px;
+      border-bottom: 2px solid var(--hud-bracket);
+      border-right: 2px solid var(--hud-bracket);
+      border-bottom-right-radius: 4px;
+    }
+
+    /* Subtle Scanline Sheen for Hero HUD Card */
+    .hud-scanlines {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(56, 189, 248, 0.03) 0px,
+        rgba(56, 189, 248, 0.03) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+
+    /* ==========================================================================
+       MICRO-ANIMATIONS (EQUALIZER WAVEFORM & SCROLL REVEAL)
+       ========================================================================== */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 1.3s ease-in-out infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Accessible Keyboard Focus */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-anime-canvas selection:bg-sky-400/30 selection:text-sky-200">
+
+  <!-- Subtle Speed-Line Ambient Layer -->
+  <div class="fixed inset-0 speed-lines-overlay pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       STICKY GLASSMORPHIC NAVIGATION BAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 border-b backdrop-blur-md transition-colors"
+          style="background-color: var(--bg-nav); border-color: var(--border-subtle);">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Main Navigation">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold tracking-tighter border border-sky-400/40 bg-sky-400/10 text-sky-500 dark:text-sky-400 group-hover:border-pink-400/60 group-hover:text-pink-500 dark:group-hover:text-pink-400 transition-colors">
+          SK
+        </span>
+        <span class="font-mono font-bold text-sm sm:text-base tracking-wider" style="color: var(--text-primary);">
+          SONU<span class="text-sky-500 dark:text-sky-400">.</span>KP
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-1">
+        <a href="#projects" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:text-sky-500 dark:hover:text-sky-400" style="color: var(--text-secondary);">Projects</a>
+        <a href="#skills" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:text-sky-500 dark:hover:text-sky-400" style="color: var(--text-secondary);">Skills</a>
+        <a href="#experience" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:text-sky-500 dark:hover:text-sky-400" style="color: var(--text-secondary);">Experience</a>
+        <a href="#connect" class="px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:text-sky-500 dark:hover:text-sky-400" style="color: var(--text-secondary);">Connect</a>
+      </div>
+
+      <!-- Right Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggle"
+                type="button"
+                aria-label="Toggle dark and light theme"
+                class="p-2.5 rounded-xl border transition-all hover:scale-105 active:scale-95"
+                style="border-color: var(--border-subtle); background-color: var(--bg-card); color: var(--text-primary);">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobileMenuBtn"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mobileDrawer"
+                class="md:hidden p-2.5 rounded-xl border transition-colors"
+                style="border-color: var(--border-subtle); background-color: var(--bg-card); color: var(--text-primary);">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer"
+         class="md:hidden hidden border-t px-4 py-4 space-y-1.5 backdrop-blur-lg"
+         style="background-color: var(--bg-nav); border-color: var(--border-subtle);">
+      <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-sm transition-colors hover:bg-sky-500/10" style="color: var(--text-primary);">01 // Projects</a>
+      <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-sm transition-colors hover:bg-sky-500/10" style="color: var(--text-primary);">02 // Skills</a>
+      <a href="#experience" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-sm transition-colors hover:bg-sky-500/10" style="color: var(--text-primary);">03 // Experience</a>
+      <a href="#connect" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-sm transition-colors hover:bg-sky-500/10" style="color: var(--text-primary);">04 // Connect</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- ======================================================================
+         1. HERO SECTION
+         ====================================================================== -->
+    <section class="pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Intro & CTAs -->
+        <div class="lg:col-span-7 space-y-6 reveal visible">
+          <!-- Top HUD Status Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border text-xs font-mono tracking-tight"
+               style="border-color: var(--border-strong); background-color: var(--bg-card); color: var(--text-secondary);">
+            <span class="relative flex h-2.5 w-2.5 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
+            </span>
+            <span>B.Tech ECE @ Nagaland University • Team Gemini &amp; AWS Builder</span>
+          </div>
+
+          <!-- Bold Headline -->
+          <div class="space-y-3">
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.12]" style="color: var(--text-primary);">
+              Hi, I'm <span class="bg-gradient-to-r from-sky-500 via-violet-500 to-pink-500 dark:from-sky-400 dark:via-violet-400 dark:to-pink-400 bg-clip-text text-transparent">Sonu Kumar Prajapati</span>
+            </h1>
+            <p class="text-lg sm:text-xl font-semibold" style="color: var(--text-secondary);">
+              Full-Stack Web &amp; Mobile Developer &amp; ECE Engineer
+            </p>
+          </div>
+
+          <p class="text-base sm:text-lg leading-relaxed max-w-2xl" style="color: var(--text-muted);">
+            Building practical, accessible software that bridges hardware-level systems thinking with modern web and mobile craft—from voice-first platforms for daily-wage workers to virtual engineering laboratories.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#projects"
+               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-sky-500 to-violet-600 hover:from-sky-400 hover:to-violet-500 shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0">
+              <span>Explore Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </a>
+
+            <a id="heroGithubBtn"
+               href="https://github.com/sonukumarp400-star"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm border transition-all hover:-translate-y-0.5 hover:border-sky-400/60"
+               style="border-color: var(--border-strong); background-color: var(--bg-card); color: var(--text-primary);">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>Connect on GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Stylized Anime-HUD Developer Status Card -->
+        <div class="lg:col-span-5 reveal visible">
+          <div class="hud-card hud-brackets hud-scanlines p-5 sm:p-6 overflow-hidden">
+            <!-- Top Telemetry Bar -->
+            <div class="flex items-center justify-between pb-4 mb-4 border-b" style="border-color: var(--border-subtle);">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+                <span class="font-mono text-[11px] font-semibold tracking-widest uppercase text-sky-500 dark:text-sky-400">
+                  SYS.HUD // UNIT-01
+                </span>
+              </div>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-medium">
+                ONLINE
+              </span>
+            </div>
+
+            <!-- Custom Geometric / Anime-Inspired SVG Developer Crest -->
+            <div class="flex items-center gap-4 mb-5">
+              <div class="relative w-16 h-16 shrink-0 rounded-2xl border border-sky-400/40 bg-gradient-to-br from-sky-500/15 via-violet-500/15 to-pink-500/15 flex items-center justify-center">
+                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Outer Hex Crest -->
+                  <path d="M32 5L55 18.5V45.5L32 59L9 45.5V18.5L32 5Z" stroke="url(#crestGrad)" stroke-width="2.2" fill="rgba(56,189,248,0.06)"/>
+                  <!-- Stylized Circuit / Mecha Visor -->
+                  <path d="M20 28L32 22L44 28L40 35H24L20 28Z" fill="url(#crestGrad)" fill-opacity="0.25" stroke="url(#crestGrad)" stroke-width="1.8"/>
+                  <circle cx="27" cy="29" r="2" fill="#38bdf8"/>
+                  <circle cx="37" cy="29" r="2" fill="#f472b6"/>
+                  <!-- Code Chevrons -->
+                  <path d="M24 42L20 46L24 50" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M40 42L44 46L40 50" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M34 41L30 51" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="crestGrad" x1="9" y1="5" x2="55" y2="59" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#38bdf8"/>
+                      <stop offset="0.5" stop-color="#a78bfa"/>
+                      <stop offset="1" stop-color="#f472b6"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">OPERATOR PROFILE</p>
+                <p class="font-bold text-base sm:text-lg leading-tight" style="color: var(--text-primary);">Sonu Kumar Prajapati</p>
+                <p class="font-mono text-xs text-pink-500 dark:text-pink-400 mt-0.5">Nagaland University • ECE</p>
+              </div>
+            </div>
+
+            <!-- Telemetry Readout Fields -->
+            <div class="space-y-2.5 font-mono
